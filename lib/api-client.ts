@@ -1,5 +1,3 @@
-// lib/api-client.ts
-
 export type BackendHealth = {
   status?: string;
   service?: string;
@@ -19,31 +17,44 @@ export type BackendOverview = {
   raw?: unknown;
 };
 
-/**
- * Appelle toujours la route Next.js /api/backend
- * pour éviter d'exposer la clé API et garantir
- * que Railway reçoit bien x-api-key côté serveur.
- */
-async function backendProxy<T>(path: string): Promise<T> {
-  const res = await fetch(`/api/backend?path=${encodeURIComponent(path)}`, {
-    method: "GET",
+const PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_RAILWAY_BACKEND_URL;
+const SERVER_BACKEND_URL = process.env.RAILWAY_BACKEND_URL;
+
+function joinUrl(base: string, path: string) {
+  return `${base.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
+}
+
+async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, {
+    ...init,
+    headers: {
+      "content-type": "application/json",
+      ...init?.headers
+    },
     cache: "no-store"
   });
 
-  if (!res.ok) {
-    throw new Error(`Backend request failed: ${res.status} ${res.statusText}`);
+  if (!response.ok) {
+    throw new Error(`Backend request failed: ${response.status} ${response.statusText}`);
   }
 
-  return res.json() as Promise<T>;
+  return response.json() as Promise<T>;
 }
 
-/**
- * Récupère l'état du backend Railway via la route proxy.
- */
+export async function backendRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const directBaseUrl =
+    typeof window === "undefined" ? SERVER_BACKEND_URL || PUBLIC_BACKEND_URL : PUBLIC_BACKEND_URL;
+
+  if (directBaseUrl) {
+    return requestJson<T>(joinUrl(directBaseUrl, path), init);
+  }
+
+  return requestJson<T>(`/api/backend?path=${encodeURIComponent(path)}`, init);
+}
+
 export async function getBackendOverview(): Promise<BackendOverview> {
   try {
-    const health = await backendProxy<BackendHealth>("/health");
-
+    const health = await backendRequest<BackendHealth>("/health");
     return {
       health,
       metrics: [
