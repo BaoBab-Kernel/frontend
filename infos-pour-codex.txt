@@ -1,0 +1,159 @@
+Utilisateur
+    │
+    ▼
+Frontend ───────► Vercel
+    │
+    │ HTTPS
+    ▼
+Backend/API ────► Railway
+    │
+    ▼
+MCP / Neo4j / autres services
+-----------------------------------------------------------------
+https://github.com/BaoBab-Kernel/frontend
+-----------------------------------------------------------------
+.env.local
+NEXTAUTH_URL=https://frontend-propylee.vercel.app
+NEXTAUTH_SECRET=xxx
+GITHUB_ID=Ov23liQQ8i3jT8odguY8
+GITHUB_SECRET=xxx
+GOOGLE_CLIENT_ID=847380295652-g78vjo6n1j7f4cfi5usq8tl90ij6449r.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=xxx
+NEXT_PUBLIC_RAILWAY_BACKEND_URL=https://propylee-backend-developpement.up.railway.app
+RAILWAY_BACKEND_URL=https://propylee-backend-developpement.up.railway.app
+NEXT_PUBLIC_MCP_HTTP_URL=https://demo-mcp-server.up.railway.app
+NEXT_PUBLIC_MCP_WS_URL=wss://demo-mcp-server.up.railway.app
+MCP_HTTP_URL=https://demo-mcp-server.up.railway.app
+# MODE
+NODE_ENV=development
+-------------------------------------------------
+:~/BaoBab-Kernel-frontend$ ls -la
+total 424
+drwxr-xr-x  11 janus03 janus03   4096 Aug 17 11:04 .
+drwxr-x---  43 janus03 janus03   4096 Aug 18 10:19 ..
+-rw-r--r--   1 janus03 janus03    440 Aug 15 14:44 .env.example
+drwxr-xr-x   8 janus03 janus03   4096 Aug 18 11:11 .git
+-rw-r--r--   1 janus03 janus03     82 Aug 15 14:44 .gitignore
+drwxr-xr-x   6 janus03 janus03   4096 Aug 17 16:45 .next
+-rw-r--r--   1 janus03 janus03   1066 Aug 15 14:44 LICENSE
+-rw-r--r--   1 janus03 janus03    756 Aug 15 14:44 README.md
+drwxr-xr-x   6 janus03 janus03   4096 Aug 15 14:44 app
+drwxr-xr-x   3 janus03 janus03   4096 Aug 15 14:44 components
+-rw-r--r--   1 janus03 janus03    345 Aug 15 14:44 components.json
+-rw-r--r--   1 janus03 janus03     60 Aug 15 14:44 frontend.code-workspace
+drwxr-xr-x   2 janus03 janus03   4096 Aug 15 14:44 lib
+-rw-r--r--   1 janus03 janus03    228 Aug 15 14:44 next-env.d.ts
+-rw-r--r--   1 janus03 janus03    208 Aug 15 14:44 next.config.js
+drwxr-xr-x 358 janus03 janus03  16384 Aug 16 16:03 node_modules
+-rw-r--r--   1 janus03 janus03 234753 Aug 16 16:03 package-lock.json
+-rw-r--r--   1 janus03 janus03   1005 Aug 15 14:44 package.json
+-rw-r--r--   1 janus03 janus03     79 Aug 15 14:44 postcss.config.js
+drwxr-xr-x   2 janus03 janus03   4096 Aug 15 14:44 public
+drwxr-xr-x   2 janus03 janus03   4096 Aug 15 14:44 styles
+-rw-r--r--   1 janus03 janus03   1670 Aug 15 14:44 tailwind.config.js
+-rw-r--r--   1 janus03 janus03    619 Aug 15 14:44 tsconfig.json
+-rw-r--r--   1 janus03 janus03  89628 Aug 17 11:04 tsconfig.tsbuildinfo
+drwxr-xr-x   2 janus03 janus03   4096 Aug 15 14:44 types
+---------------------------------------------------------------------------
+https://vercel.com/propylee/frontend/logs
+2026-08-18 12:51:17.970 [error] [next-auth][error][OAUTH_CALLBACK_ERROR] 
+https://next-auth.js.org/errors#oauth_callback_error no access token provided {
+  error: TypeError: no access token provided
+      at Y.requestResource (/var/task/.next/server/chunks/134.js:34:11936)
+      at Y.userinfo (/var/task/.next/server/chunks/134.js:34:13585)
+      at Object.request (/var/task/.next/server/chunks/134.js:25:117248)
+      at l (/var/task/.next/server/chunks/134.js:1:31825)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.c (/var/task/.next/server/chunks/134.js:25:780)
+      at async m (/var/task/.next/server/chunks/134.js:1:14145)
+      at async a (/var/task/.next/server/chunks/134.js:25:20170)
+      at async e.length.t (/var/task/.next/server/chunks/134.js:25:21660)
+      at async /var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38411 {
+    name: 'OAuthCallbackError',
+    code: undefined
+  },
+  providerId: 'github',
+  message: 'no access token provided'
+}
+-----------------------------------------------------------------------------------
+:~/BaoBab-Kernel-frontend$ node -v
+v20.20.2
+~/BaoBab-Kernel-frontend$ npm -v
+11.18.0
+--------------------------------------------------
+
+janus03@Saphyr:~/BaoBab-Kernel-frontend$ npm run build
+
+> propylee-frontend@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Linting and checking validity of types
+ ✓ Collecting page data
+ ✓ Generating static pages (9/9)
+ ✓ Collecting build traces
+ ✓ Finalizing page optimization
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    175 B          96.2 kB
+├ ○ /_not-found                          873 B          88.2 kB
+├ ○ /agent                               4.27 kB         101 kB
+├ ƒ /api/auth/[...nextauth]              0 B                0 B
+├ ƒ /api/backend                         0 B                0 B
+├ ƒ /api/mcp                             0 B                0 B
+├ ○ /auth/login                          1.36 kB         107 kB
+└ ƒ /dashboard                           138 B          87.5 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/117-988811efafc641b5.js       31.7 kB
+  ├ chunks/fd9d1056-4fefc3b731432fea.js  53.6 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+---------------------------------------------------------------
+~/BaoBab-Kernel-frontend$ cat package.json
+{
+  "name": "propylee-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@auth/core": "^0.34.2",
+    "@radix-ui/react-label": "^2.1.0",
+    "@radix-ui/react-slot": "^1.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "^14.2.35",
+    "next-auth": "^4.24.11",
+    "next-themes": "^0.4.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.6.0",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}
+---------------------------------------------------------------------
+
