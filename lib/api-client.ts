@@ -17,20 +17,23 @@ export type BackendOverview = {
   raw?: unknown;
 };
 
-const PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_RAILWAY_BACKEND_URL;
-const SERVER_BACKEND_URL = process.env.RAILWAY_BACKEND_URL;
+const SERVER_BACKEND_URL = process.env.PROPYLEE_BACKEND_URL;
+const SERVER_API_KEY = process.env.PROPYLEE_API_KEY;
 
 function joinUrl(base: string, path: string) {
   return `${base.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
 }
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const headers = new Headers(init?.headers);
+  headers.set("content-type", "application/json");
+  if (typeof window === "undefined" && SERVER_API_KEY) {
+    headers.set("x-api-key", SERVER_API_KEY);
+  }
+
   const response = await fetch(url, {
     ...init,
-    headers: {
-      "content-type": "application/json",
-      ...init?.headers
-    },
+    headers,
     cache: "no-store"
   });
 
@@ -42,11 +45,11 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export async function backendRequest<T>(path: string, init?: RequestInit): Promise<T> {
-  const directBaseUrl =
-    typeof window === "undefined" ? SERVER_BACKEND_URL || PUBLIC_BACKEND_URL : PUBLIC_BACKEND_URL;
-
-  if (directBaseUrl) {
-    return requestJson<T>(joinUrl(directBaseUrl, path), init);
+  if (typeof window === "undefined") {
+    if (!SERVER_BACKEND_URL || !SERVER_API_KEY) {
+      throw new Error("Backend server configuration is incomplete");
+    }
+    return requestJson<T>(joinUrl(SERVER_BACKEND_URL, path), init);
   }
 
   return requestJson<T>(`/api/backend?path=${encodeURIComponent(path)}`, init);
@@ -59,7 +62,7 @@ export async function getBackendOverview(): Promise<BackendOverview> {
       health,
       metrics: [
         { label: "REST", value: health.status ?? "online", tone: "cyan" },
-        { label: "Service", value: health.service ?? "Railway", tone: "neutral" },
+        { label: "Service", value: health.service ?? "Backend", tone: "neutral" },
         { label: "Version", value: health.version ?? "unknown", tone: "magenta" }
       ],
       raw: health
@@ -69,10 +72,10 @@ export async function getBackendOverview(): Promise<BackendOverview> {
       health: { status: "unreachable" },
       metrics: [
         { label: "REST", value: "offline", tone: "magenta" },
-        { label: "Service", value: "Railway", tone: "neutral" },
+        { label: "Service", value: "Backend", tone: "neutral" },
         { label: "Version", value: "unknown", tone: "neutral" }
       ],
-      raw: error instanceof Error ? error.message : error
+      raw: { error: "Backend unavailable" }
     };
   }
 }

@@ -9,7 +9,7 @@ export default function AgentPage() {
         <p className="font-mono text-sm uppercase text-fuchsia-200">MCP-Server-Agent_ts</p>
         <h1 className="text-3xl font-semibold text-white">UI Agent</h1>
         <p className="text-muted-foreground">
-          Interface independante pour lister les outils MCP, executer des appels et suivre les logs WebSocket.
+          Interface independante pour initialiser MCP, lister les outils et executer des appels.
         </p>
       </div>
       <AgentWorkspace />

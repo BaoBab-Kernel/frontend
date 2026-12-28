@@ -7,9 +7,9 @@ Frontend Next.js 14 App Router pour Propylee.
 - Next.js 14 + TypeScript strict
 - TailwindCSS + shadcn/ui local components
 - next-themes en theme sombre force
-- NextAuth OAuth GitHub + Google
-- REST vers backend Railway
-- MCP direct HTTP + WebSockets vers MCP-Server-Agent_ts
+- NextAuth OAuth GitHub et/ou Google, limité aux adresses de `AUTH_ALLOWED_EMAILS`
+- Proxy serveur REST vers le backend Propylee
+- Proxy serveur HTTP vers le MCP Server2
 
 ## Scripts
 
@@ -20,20 +20,27 @@ npm run typecheck
 npm run build
 ```
 
-## Variables Vercel
+## Configuration serveur
+
+Copier `.env.example` vers un fichier d’environnement local non versionné et renseigner les valeurs dans l’environnement d’exécution. Aucune URL interne ni clé ne doit utiliser un préfixe `NEXT_PUBLIC_`.
 
 ```bash
 NEXTAUTH_URL=
 NEXTAUTH_SECRET=
+AUTH_ALLOWED_EMAILS=
 GITHUB_ID=
 GITHUB_SECRET=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
-NEXT_PUBLIC_RAILWAY_BACKEND_URL=
-RAILWAY_BACKEND_URL=
-NEXT_PUBLIC_MCP_HTTP_URL=
-NEXT_PUBLIC_MCP_WS_URL=
+PROPYLEE_BACKEND_URL=
+PROPYLEE_API_KEY=
 MCP_HTTP_URL=
 ```
 
-`NEXT_PUBLIC_*` est expose au navigateur. Utiliser les variables serveur sans prefixe pour les appels proxy internes.
+`AUTH_ALLOWED_EMAILS` est une liste d’adresses e-mail OAuth autorisées, séparées par des virgules. Sans liste, toute connexion OAuth est refusée. Configurer au moins un fournisseur complet (GitHub ou Google), son callback OAuth vers `/api/auth/callback/github` ou `/api/auth/callback/google`, `NEXTAUTH_URL` et `NEXTAUTH_SECRET`.
+
+Le proxy Backend ne permet que `GET /health`, `GET /tenants` et `POST /graph/query`; il transmet `PROPYLEE_API_KEY` uniquement côté serveur. Le proxy MCP n’accepte que `initialize`, `tools/list` et `tools/call`. Les pages opérationnelles et les deux proxys API nécessitent une session authentifiée.
+
+La connexion effective au backend et au MCP, le callback OAuth, l’isolation des tenants et les règles réseau doivent être validés dans l’environnement de déploiement.
+
+Voir [FRONTEND_VPS_DEPLOYMENT.md](./FRONTEND_VPS_DEPLOYMENT.md) pour le conteneur et le démarrage privé.

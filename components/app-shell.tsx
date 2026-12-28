@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav className="flex items-center gap-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const active = pathname.startsWith(item.href);
+              const active = pathname?.startsWith(item.href) ?? false;
               return (
                 <Button key={item.href} asChild variant={active ? "secondary" : "ghost"} size="sm">
                   <Link href={item.href} className={cn(active && "text-white")}>

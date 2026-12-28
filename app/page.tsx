@@ -15,7 +15,7 @@ export default function HomePage() {
             Propylee
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Interface frontend separee pour superviser le backend Railway et piloter MCP-Server-Agent_ts en HTTP et WebSockets.
+            Interface frontend privée pour superviser le backend Propylee et piloter les outils MCP en HTTP.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild>
@@ -41,11 +41,11 @@ export default function HomePage() {
             </div>
             <div className="rounded-md border border-fuchsia-300/15 bg-black/30 p-4">
               <span className="text-fuchsia-200">backend</span>
-              <span className="text-muted-foreground"> / Railway REST</span>
+              <span className="text-muted-foreground"> / Backend REST via proxy serveur</span>
             </div>
             <div className="rounded-md border border-cyan-300/15 bg-black/30 p-4">
               <span className="text-cyan-200">agent</span>
-              <span className="text-muted-foreground"> / MCP HTTP + WS</span>
+              <span className="text-muted-foreground"> / MCP HTTP via proxy serveur</span>
             </div>
           </div>
         </div>
