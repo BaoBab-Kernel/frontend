@@ -23,7 +23,7 @@ Fournir les noms suivants à l’exécution, sans les placer dans Git :
 
 `AUTH_ALLOWED_EMAILS` doit contenir les adresses exactes autorisées, séparées par des virgules; sans liste, toute connexion est refusée. Configurer au moins un fournisseur OAuth complet. Son URL callback doit correspondre à `NEXTAUTH_URL` et être accessible au navigateur autorisé pendant le parcours OAuth. Aucune valeur n’est fournie ou générée par ce sprint.
 
-`PROPYLEE_BACKEND_URL` et `MCP_HTTP_URL` doivent être des URL atteignables depuis le conteneur par réseau privé. Les routes backend utilisées sont `/health` et `/graph/query`; `/tenants` est autorisée en lecture par le proxy mais n’est pas appelée par l’interface actuelle. Ces routes et leur disponibilité doivent être confirmées avec le Backend réel. `PROPYLEE_API_KEY` est transmis par le serveur uniquement au Backend.
+`PROPYLEE_BACKEND_URL` et `MCP_HTTP_URL` doivent être des URL atteignables depuis le conteneur par réseau privé. Le dashboard contrôle la disponibilité Backend avec `GET /tenants` et l’API key : seul HTTP 200 indique que REST est en ligne. Il ne lit pas la structure de réponse de cet endpoint et ne prétend pas obtenir une version Backend. HTTP 401/403 indique un problème d’autorisation, HTTP 404 un endpoint indisponible et une erreur réseau un service inaccessible. Les autres routes Backend utilisées sont `/health` et `/graph/query`. `PROPYLEE_API_KEY` est transmis par le serveur uniquement au Backend.
 
 Créer le fichier `.env.production` sur l’hôte à partir de `.env.example`, puis le renseigner hors du dépôt. Le fichier est exclu de l’image Docker et ignoré par Git. Ne pas copier de secrets dans les commandes, les journaux ou les rapports.
 
@@ -45,7 +45,7 @@ Ces commandes ne sont pas exécutées dans ce sprint. Le fichier Compose est aut
 2. Vérifier l’accueil, puis confirmer qu’un navigateur sans session autorisée est redirigé depuis `/dashboard`, `/agent` et `/graph`.
 3. Vérifier qu’un appel anonyme à `/api/backend` et `/api/mcp` reçoit `401`, sans requête upstream.
 4. Avec un compte OAuth explicitement autorisé, vérifier la session, le callback OAuth et l’accès au dashboard.
-5. Valider séparément `GET /health`, `GET /tenants` si nécessaire, `POST /graph/query`, puis `initialize`, `tools/list` et un `tools/call` MCP. Confirmer les réponses et le contexte tenant avec les propriétaires du Backend/MCP.
+5. Valider séparément `GET /tenants` pour le diagnostic dashboard, `GET /health` si nécessaire, `POST /graph/query`, puis `initialize`, `tools/list` et un `tools/call` MCP. Confirmer les réponses et le contexte tenant avec les propriétaires du Backend/MCP.
 6. Contrôler les logs et les ressources servies au navigateur pour s’assurer qu’aucune clé API ou URL interne n’est divulguée.
 7. Vérifier hors conteneur les règles firewall et l’exposition du reverse proxy/VPN. Cette configuration et les tests d’accès réseau restent à la charge de l’opérateur.
 

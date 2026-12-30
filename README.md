@@ -39,7 +39,7 @@ MCP_HTTP_URL=
 
 `AUTH_ALLOWED_EMAILS` est une liste d’adresses e-mail OAuth autorisées, séparées par des virgules. Sans liste, toute connexion OAuth est refusée. Configurer au moins un fournisseur complet (GitHub ou Google), son callback OAuth vers `/api/auth/callback/github` ou `/api/auth/callback/google`, `NEXTAUTH_URL` et `NEXTAUTH_SECRET`.
 
-Le proxy Backend ne permet que `GET /health`, `GET /tenants` et `POST /graph/query`; il transmet `PROPYLEE_API_KEY` uniquement côté serveur. Le proxy MCP n’accepte que `initialize`, `tools/list` et `tools/call`. Les pages opérationnelles et les deux proxys API nécessitent une session authentifiée.
+Le proxy Backend ne permet que `GET /health`, `GET /tenants` et `POST /graph/query`; il transmet `PROPYLEE_API_KEY` uniquement côté serveur. Le dashboard vérifie la disponibilité REST par un `GET /tenants` authentifié : il affiche `online` uniquement pour HTTP 200, sans interpréter le corps de la réponse comme un état de santé ni déduire une version Backend. Il distingue les réponses 401/403 (autorisation), 404 (endpoint indisponible) et les erreurs réseau (service inaccessible). Le proxy MCP n’accepte que `initialize`, `tools/list` et `tools/call`. Les pages opérationnelles et les deux proxys API nécessitent une session authentifiée.
 
 La connexion effective au backend et au MCP, le callback OAuth, l’isolation des tenants et les règles réseau doivent être validés dans l’environnement de déploiement.
 
